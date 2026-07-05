@@ -2,28 +2,25 @@ require("dotenv").config();
 const mysql = require("mysql2");
 
 const pool = mysql.createPool({
-  host: process.env.DB_HOST || "127.0.0.1",
-  port: process.env.DB_PORT || 3306,
-  user: process.env.DB_USER || "root",
-  password: process.env.DB_PASSWORD || "",
-  database: process.env.DB_NAME || "taskallocation",
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
   waitForConnections: true,
-  connectionLimit: 15,
+  connectionLimit: 3,        // ⚠️ filess.io free tier caps total connections very low
   queueLimit: 0,
   enableKeepAlive: true,
   keepAliveInitialDelay: 10000,
 });
 
-// Test connection on startup
 pool.getConnection((err, connection) => {
   if (err) {
     console.error("❌ MySQL Pool Connection Failed:", err.message);
   } else {
-    console.log("✅ MySQL Connected via Connection Pool");
+    console.log("✅ MySQL Connected via Connection Pool (filess.io)");
     connection.release();
   }
 });
-
-
 
 module.exports = pool;
